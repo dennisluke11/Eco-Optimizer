@@ -55,3 +55,11 @@
     static void checkParameterIsNotNull(java.lang.Object, java.lang.String);
 }
 -keepattributes *Annotation*
+
+# Keep Java 9+ string concatenation factory (used by Kotlin string templates)
+-keep class java.lang.invoke.StringConcatFactory { *; }
+-dontwarn java.lang.invoke.StringConcatFactory
+-keepclassmembers class java.lang.invoke.StringConcatFactory {
+    public static java.lang.invoke.CallSite makeConcat(java.lang.invoke.MethodHandles$Lookup, java.lang.String, java.lang.invoke.MethodType);
+    public static java.lang.invoke.CallSite makeConcatWithConstants(java.lang.invoke.MethodHandles$Lookup, java.lang.String, java.lang.invoke.MethodType, java.lang.String, java.lang.Object...);
+}
