@@ -1,0 +1,8 @@
+jdk:
+  - openjdk17
+before_install:
+  - ./gradlew clean
+build:
+  commands:
+    - ./gradlew :eco-optimizer-sdk:build :eco-optimizer-sdk:publishToMavenLocal
+
